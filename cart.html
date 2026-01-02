@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Your Cart</h2>
+<ul id="cart"></ul>
+<button onclick="placeOrder()">Place Order</button>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let user = JSON.parse(localStorage.getItem("user"));
+
+const cartEl = document.getElementById("cart");
+
+cart.forEach(book => {
+    let li = document.createElement("li");
+    li.innerText = `${book.title} - ₹${book.price}`;
+    cartEl.appendChild(li);
+});
+
+function placeOrder() {
+    if (!user) {
+        alert("Please login first");
+        return;
+    }
+
+    fetch('/api/order', {
+        method: 'POST',
+        body: JSON.stringify({
+            userId: user.id,
+            cart: cart
+        })
+    })
+    .then(res => res.json())
+    .then(() => {
+        alert("Order placed successfully");
+        localStorage.removeItem("cart");
+        window.location.href = "orders.html";
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+RUNNING THE PROJECT:
+GO to cmd 
+go to the project directory:
+ cd projectfolderpath
+ node server.js
+
+ 1.After entering the above command server starts RUNNING
+ 2. now go to this link: http://localhost:3000/
+
+
+CHATGPT LINK : https://chatgpt.com/share/69577b45-b0b0-8001-85fd-c62991f6810e
